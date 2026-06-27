@@ -1,5 +1,12 @@
 import PlayArea from "./components/PlayArea"
 
+const SNAKE_INIT_POS = {x: 5, y: 10};
+const BEER_INIT_POS = {x: 25, y: 10};
+const GAME_BOUND = {xMin: 0, xMax: 400, yMin: 0, yMax: 600};
+const MOVE_INTERVAL = 150;
+const SCORE_INCREMENT = 1;
+
+
 export default function App() {
   return (
     <section style={styles.app}>
