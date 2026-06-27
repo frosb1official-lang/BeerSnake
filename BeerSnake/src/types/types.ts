@@ -3,9 +3,12 @@ export interface Coordinate {
     y: number
 }
 
-export enum Direction {
-    Right,
-    Left,
-    Up,
-    Down
-}
+export const Direction = {
+    Right: 0,
+    Left: 1,
+    Up: 2,
+    Down: 3
+} as const;
+
+export type Direction = typeof Direction[keyof typeof Direction];
+
