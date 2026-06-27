@@ -1,15 +1,29 @@
+import PlayArea from "./components/PlayArea"
+
 export default function App() {
   return (
-    <div>
-      <h1 style={styles.container}>Beer Snake</h1>
-    </div>
-  );
+    <section style={styles.app}>
+      <h1 style={styles.title}>Beer Snake</h1>
+      <PlayArea />
+    </section>
+  )
 }
 
 
 const styles = {
-  container: {
-    backgroundColor: "#fff",
-    color: "#000",
+  app: {
+    backgroundColor: "#e2c075ff",
+    width: "100%",
+    height: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  },
+  title: {
+    position: "absolute",
+    top: "40px",
+    left: "50%",
+    transform: "translateX(-50%)",
+    textAlign: "center"
   }
 };
