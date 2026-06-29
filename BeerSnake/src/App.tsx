@@ -9,14 +9,13 @@ import type { Coordinate, Direction } from "./types/types";
 import { useState, useEffect } from "react";
 import './App.css'
 
-const SNAKE_INIT_POS: Coordinate[] = [{ x: 5, y: 10 }];
+const SNAKE_INIT_POS: Coordinate[] = [{ x: 50, y: 100 }];
 
 // TODO: использовать при реализации еды
 const _BEER_INIT_POS: Coordinate = { x: 25, y: 10 };
 // TODO: использовать при проверке столкновений с границами
 const _GAME_BOUND = { xMin: 0, xMax: 400, yMin: 0, yMax: 600 };
-// TODO: использовать как интервал игрового цикла
-const _MOVE_INTERVAL = 150;
+const MOVE_INTERVAL = 150;
 // TODO: использовать при начислении очков
 const _SCORE_INCREMENT = 1;
 
@@ -27,9 +26,11 @@ export default function App() {
   const [snake, setSnake] = useState<Coordinate[]>(SNAKE_INIT_POS);
   // TODO: использовать при реализации еды
   const [_beer, _setBeer] = useState<Coordinate>(_BEER_INIT_POS);
+  const [gameOver, isGameOver] = useState<boolean>(false)
 
   useEffect(() => {
     const handleMove = (event: KeyboardEvent) => {
+
       switch (event.key) {
         case 'ArrowUp':
           setDirection(prev => prev !== 'DOWN' ? 'UP' : prev);
@@ -51,6 +52,39 @@ export default function App() {
       window.removeEventListener('keydown', handleMove)
     }
   }, [])
+
+  useEffect(() => {
+    const moveSnake = () => {
+      setSnake (prevSnake => {
+        const snakeHead = prevSnake[0];
+        const newHead = {...snakeHead};
+    
+        switch(direction) {
+          case 'UP':
+            newHead.y -= 10;
+            break;
+          case 'DOWN':
+            newHead.y += 10;
+            break;
+          case 'LEFT':
+            newHead.x -= 10;
+            break;
+          case 'RIGHT':
+            newHead.x += 10;
+            break;
+        }
+      return [newHead, ...prevSnake.slice(0, -1)]
+      })
+    }
+    
+    if (!gameOver) {
+      const intervalId = setInterval(() => {
+        moveSnake();
+      },MOVE_INTERVAL)
+      return () => clearInterval(intervalId)
+    }
+  }, [direction, gameOver])
+
 
 
   return (
