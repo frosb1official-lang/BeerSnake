@@ -14,7 +14,7 @@ const SNAKE_INIT_POS: Coordinate[] = [{ x: 50, y: 100 }];
 // TODO: использовать при реализации еды
 const _BEER_INIT_POS: Coordinate = { x: 25, y: 10 };
 // TODO: использовать при проверке столкновений с границами
-const _GAME_BOUND = { xMin: 0, xMax: 400, yMin: 0, yMax: 600 };
+const GAME_BOUND = { xMin: 0, xMax: 400, yMin: 0, yMax: 600 };
 const MOVE_INTERVAL = 150;
 // TODO: использовать при начислении очков
 const _SCORE_INCREMENT = 1;
@@ -58,7 +58,7 @@ export default function App() {
       setSnake (prevSnake => {
         const snakeHead = prevSnake[0];
         const newHead = {...snakeHead};
-    
+
         switch(direction) {
           case 'UP':
             newHead.y -= 10;
@@ -76,7 +76,7 @@ export default function App() {
       return [newHead, ...prevSnake.slice(0, -1)]
       })
     }
-    
+
     if (!gameOver) {
       const intervalId = setInterval(() => {
         moveSnake();
@@ -85,7 +85,15 @@ export default function App() {
     }
   }, [direction, gameOver])
 
+  useEffect(() => {
+    const head = snake[0];
+    if (!head) return;
 
+    if (head.x >= GAME_BOUND.xMax || head.y >= GAME_BOUND.yMax || head.x < GAME_BOUND.xMin || head.y < GAME_BOUND.yMin) {
+      setTimeout(() => isGameOver(true), 0)
+    }
+    // TODO: проверка столкновения с собой
+  }, [snake, isGameOver])
 
   return (
     <section className="app">
