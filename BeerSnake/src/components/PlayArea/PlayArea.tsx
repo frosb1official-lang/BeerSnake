@@ -1,9 +1,10 @@
-import type {KeyboardEvent} from "../types/types"
+import type { ReactNode } from "react"
 import "./PlayArea.css"
 
-export default function PlayArea({onKeyDown}: {onKeyDown: (e: KeyboardEvent) => void}) {
-    return(
+export default function PlayArea({ children }: { children?: ReactNode }) {
+    return (
         <div className="play-area">
+            {children}
         </div>
     )
 }

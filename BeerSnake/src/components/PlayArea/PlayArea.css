@@ -1,4 +1,6 @@
 .play-area {
+    position: relative;
+    overflow: hidden;
     margin: 0 auto;
     width: 400px;
     height: 600px;
