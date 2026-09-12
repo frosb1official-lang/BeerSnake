@@ -15,7 +15,7 @@ const SNAKE_INIT_POS: Coordinate[] = [{ x: 50, y: 100 }];
 // const _BEER_INIT_POS: Coordinate = { x: 25, y: 10 };
 // TODO: использовать при проверке столкновений с границами
 const GAME_BOUND = { xMin: 0, xMax: 400, yMin: 0, yMax: 600 };
-const MOVE_INTERVAL = 150;
+const MOVE_INTERVAL = 50;
 // TODO: использовать при начислении очков
 // const _SCORE_INCREMENT = 1;
 
@@ -90,10 +90,10 @@ export default function App() {
     if (!head) return;
 
     if (
-      head.x >= GAME_BOUND.xMax ||
-      head.y >= GAME_BOUND.yMax ||
-      head.x < GAME_BOUND.xMin ||
-      head.y < GAME_BOUND.yMin
+      head.x >= GAME_BOUND.xMax - 10 ||
+      head.y >= GAME_BOUND.yMax - 10 ||
+      head.x < GAME_BOUND.xMin + 10 ||
+      head.y < GAME_BOUND.yMin + 10
     ) {
       setTimeout(() => isGameOver(true), 0);
     }
