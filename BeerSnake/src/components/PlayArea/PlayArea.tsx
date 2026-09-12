@@ -1,6 +1,6 @@
-import type { ReactNode } from "react"
-import "./PlayArea.css"
+import type { ReactNode } from "react";
+import "./PlayArea.css";
+
 export default function PlayArea({ children }: { children?: ReactNode }) {
-    return (
-        <div className="play-area"> </div>) 
+  return <div className="play-area">{children}</div>;
 }
