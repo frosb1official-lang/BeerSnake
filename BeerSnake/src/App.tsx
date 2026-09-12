@@ -3,97 +3,102 @@
 // TODO: реализовать столкновения (границы, самопересечение)
 // TODO: реализовать счёт и Game Over / Restart
 
-import PlayArea from "./components/PlayArea/PlayArea"
+import PlayArea from "./components/PlayArea/PlayArea";
 import Snake from "./components/Snake/Snake";
 import type { Coordinate, Direction } from "./types/types";
 import { useState, useEffect } from "react";
-import './App.css'
+import "./App.css";
 
 const SNAKE_INIT_POS: Coordinate[] = [{ x: 50, y: 100 }];
 
 // TODO: использовать при реализации еды
-const _BEER_INIT_POS: Coordinate = { x: 25, y: 10 };
+// const _BEER_INIT_POS: Coordinate = { x: 25, y: 10 };
 // TODO: использовать при проверке столкновений с границами
 const GAME_BOUND = { xMin: 0, xMax: 400, yMin: 0, yMax: 600 };
 const MOVE_INTERVAL = 150;
 // TODO: использовать при начислении очков
-const _SCORE_INCREMENT = 1;
-
+// const _SCORE_INCREMENT = 1;
 
 export default function App() {
-
-  const [direction, setDirection] = useState<Direction>('DOWN');
+  const [direction, setDirection] = useState<Direction>("DOWN");
   const [snake, setSnake] = useState<Coordinate[]>(SNAKE_INIT_POS);
   // TODO: использовать при реализации еды
-  const [_beer, _setBeer] = useState<Coordinate>(_BEER_INIT_POS);
-  const [gameOver, isGameOver] = useState<boolean>(false)
+  // const [_beer, _setBeer] = useState<Coordinate>(_BEER_INIT_POS);
+  const [gameOver, isGameOver] = useState<boolean>(false);
 
+  // управление перемещением змейки с клавиатуры
   useEffect(() => {
     const handleMove = (event: KeyboardEvent) => {
-
       switch (event.key) {
-        case 'ArrowUp':
-          setDirection(prev => prev !== 'DOWN' ? 'UP' : prev);
+        case "ArrowUp":
+          setDirection((prev) => (prev !== "DOWN" ? "UP" : prev));
           break;
-        case 'ArrowDown':
-          setDirection(prev => prev !== 'UP' ? 'DOWN' : prev);
+        case "ArrowDown":
+          setDirection((prev) => (prev !== "UP" ? "DOWN" : prev));
           break;
-        case 'ArrowLeft':
-          setDirection(prev => prev !== 'RIGHT' ? 'LEFT' : prev);
+        case "ArrowLeft":
+          setDirection((prev) => (prev !== "RIGHT" ? "LEFT" : prev));
           break;
-        case 'ArrowRight':
-          setDirection(prev => prev !== 'LEFT' ? 'RIGHT' : prev);
+        case "ArrowRight":
+          setDirection((prev) => (prev !== "LEFT" ? "RIGHT" : prev));
           break;
       }
-    }
-    window.addEventListener('keydown', handleMove)
+    };
+    window.addEventListener("keydown", handleMove);
 
     return () => {
-      window.removeEventListener('keydown', handleMove)
-    }
-  }, [])
+      window.removeEventListener("keydown", handleMove);
+    };
+  }, []);
 
+  // перемещение змейки
   useEffect(() => {
     const moveSnake = () => {
-      setSnake (prevSnake => {
+      setSnake((prevSnake) => {
         const snakeHead = prevSnake[0];
-        const newHead = {...snakeHead};
+        const newHead = { ...snakeHead };
 
-        switch(direction) {
-          case 'UP':
+        switch (direction) {
+          case "UP":
             newHead.y -= 10;
             break;
-          case 'DOWN':
+          case "DOWN":
             newHead.y += 10;
             break;
-          case 'LEFT':
+          case "LEFT":
             newHead.x -= 10;
             break;
-          case 'RIGHT':
+          case "RIGHT":
             newHead.x += 10;
             break;
         }
-      return [newHead, ...prevSnake.slice(0, -1)]
-      })
-    }
+        return [newHead, ...prevSnake.slice(0, -1)];
+      });
+    };
 
     if (!gameOver) {
       const intervalId = setInterval(() => {
         moveSnake();
-      },MOVE_INTERVAL)
-      return () => clearInterval(intervalId)
+      }, MOVE_INTERVAL);
+      return () => clearInterval(intervalId);
     }
-  }, [direction, gameOver])
+  }, [direction, gameOver]);
 
+  // проверяем что голова змейки в игровом поле
   useEffect(() => {
     const head = snake[0];
     if (!head) return;
 
-    if (head.x >= GAME_BOUND.xMax || head.y >= GAME_BOUND.yMax || head.x < GAME_BOUND.xMin || head.y < GAME_BOUND.yMin) {
-      setTimeout(() => isGameOver(true), 0)
+    if (
+      head.x >= GAME_BOUND.xMax ||
+      head.y >= GAME_BOUND.yMax ||
+      head.x < GAME_BOUND.xMin ||
+      head.y < GAME_BOUND.yMin
+    ) {
+      setTimeout(() => isGameOver(true), 0);
     }
     // TODO: проверка столкновения с собой
-  }, [snake, isGameOver])
+  }, [snake, isGameOver]);
 
   return (
     <section className="app">
@@ -102,5 +107,5 @@ export default function App() {
         <Snake snake={snake} />
       </PlayArea>
     </section>
-  )
+  );
 }
