@@ -7,6 +7,7 @@ import PlayArea from "./components/PlayArea/PlayArea";
 import Snake from "./components/Snake/Snake";
 import type { Coordinate, Direction } from "./types/types";
 import { useState, useEffect } from "react";
+import GameOverModal from "./components/modals/GameOverModal";
 import "./App.css";
 
 const SNAKE_INIT_POS: Coordinate[] = [{ x: 50, y: 100 }];
@@ -24,7 +25,7 @@ export default function App() {
   const [snake, setSnake] = useState<Coordinate[]>(SNAKE_INIT_POS);
   // TODO: использовать при реализации еды
   // const [_beer, _setBeer] = useState<Coordinate>(_BEER_INIT_POS);
-  const [gameOver, isGameOver] = useState<boolean>(false);
+  const [gameOver, setGameOver] = useState<boolean>(false);
 
   // управление перемещением змейки с клавиатуры
   useEffect(() => {
@@ -95,15 +96,16 @@ export default function App() {
       head.x < GAME_BOUND.xMin + 10 ||
       head.y < GAME_BOUND.yMin + 10
     ) {
-      setTimeout(() => isGameOver(true), 0);
+      setTimeout(() => setGameOver(true), 0);
     }
     // TODO: проверка столкновения с собой
-  }, [snake, isGameOver]);
+  }, [snake]);
 
   return (
     <section className="app">
       <h1 className="title">Beer Snake</h1>
       <PlayArea>
+        {gameOver && <GameOverModal />}
         <Snake snake={snake} />
       </PlayArea>
     </section>
