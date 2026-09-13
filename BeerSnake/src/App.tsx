@@ -8,14 +8,14 @@ import PlayArea from "./components/PlayArea/PlayArea";
 import Snake from "./components/Snake/Snake";
 import Beer from "./components/Beer/Beer";
 import type { Coordinate, Direction } from "./types/types";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import GameOverModal from "./components/modals/GameOverModal";
 import "./App.css";
 import randomPos from "./types/randomPos";
 
 const SNAKE_INIT_POS: Coordinate[] = [{ x: 50, y: 100 }];
 
-const BEER_INIT_POS: Coordinate = { x: 250, y: 350 };
+const BEER_INIT_POS: Coordinate = { x: 50, y: 250 };
 // TODO: использовать при проверке столкновений с границами
 const GAME_BOUND = { xMin: 0, xMax: 400, yMin: 0, yMax: 600 };
 const MOVE_INTERVAL = 50;
@@ -102,14 +102,22 @@ export default function App() {
     // TODO: проверка столкновения с собой
   }, [snake]);
 
+  const refBeer = useRef(false); // пЫво еще не выпито
   // проверяем что змейка выпила пЫво
   useEffect(() => {
     const head = snake[0];
-    if (head.x === beer.x && head.y === beer.y) {
+    if (!head) return;
+
+    if (head.x === beer.x && head.y === beer.y && !refBeer.current) {
+      refBeer.current = true;
       // даем новую координату пЫва
       setBeer(randomPos());
       // увеличиваем общее значение очков
       // увеличиваем змейки
+    } else if (head.x !== beer.x || head.y !== beer.y) {
+      if (refBeer.current) {
+        refBeer.current = false;
+      }
     }
   }, [snake, beer]);
 
