@@ -2,10 +2,11 @@
 // TODO: реализовать поедание beer и рост змейки
 // TODO: реализовать столкновения (границы, самопересечение)
 // TODO: реализовать счёт
-// TODO:  Добавить айтемы - водка и антипохмелин. Водка после пива - конец игры / антипохмелин сбрасывает счетчик опьянения
+// TODO: Добавить айтемы - водка и антипохмелин. Водка после пива - конец игры / антипохмелин сбрасывает счетчик опьянения
 
 import PlayArea from "./components/PlayArea/PlayArea";
 import Snake from "./components/Snake/Snake";
+import Beer from "./components/Beer/Beer";
 import type { Coordinate, Direction } from "./types/types";
 import { useState, useEffect } from "react";
 import GameOverModal from "./components/modals/GameOverModal";
@@ -13,8 +14,7 @@ import "./App.css";
 
 const SNAKE_INIT_POS: Coordinate[] = [{ x: 50, y: 100 }];
 
-// TODO: использовать при реализации еды
-// const _BEER_INIT_POS: Coordinate = { x: 25, y: 10 };
+const BEER_INIT_POS: Coordinate = { x: 250, y: 350 };
 // TODO: использовать при проверке столкновений с границами
 const GAME_BOUND = { xMin: 0, xMax: 400, yMin: 0, yMax: 600 };
 const MOVE_INTERVAL = 50;
@@ -24,8 +24,7 @@ const MOVE_INTERVAL = 50;
 export default function App() {
   const [direction, setDirection] = useState<Direction>("DOWN");
   const [snake, setSnake] = useState<Coordinate[]>(SNAKE_INIT_POS);
-  // TODO: использовать при реализации еды
-  // const [_beer, _setBeer] = useState<Coordinate>(_BEER_INIT_POS);
+  const [beer, setBeer] = useState<Coordinate>(BEER_INIT_POS);
   const [gameOver, setGameOver] = useState<boolean>(false);
 
   // управление перемещением змейки с клавиатуры
@@ -112,6 +111,7 @@ export default function App() {
     <section className="app">
       <h1 className="title">Beer Snake</h1>
       <PlayArea>
+        <Beer beer={beer} />
         {gameOver && <GameOverModal handleResetGame={handleResetGame} />}
         <Snake snake={snake} />
       </PlayArea>
