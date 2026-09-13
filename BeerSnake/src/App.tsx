@@ -1,7 +1,8 @@
 // TODO: реализовать игровой цикл (движение змейки по таймеру)
 // TODO: реализовать поедание beer и рост змейки
 // TODO: реализовать столкновения (границы, самопересечение)
-// TODO: реализовать счёт и Game Over / Restart
+// TODO: реализовать счёт
+// TODO:  Добавить айтемы - водка и антипохмелин. Водка после пива - конец игры / антипохмелин сбрасывает счетчик опьянения
 
 import PlayArea from "./components/PlayArea/PlayArea";
 import Snake from "./components/Snake/Snake";
@@ -91,21 +92,27 @@ export default function App() {
     if (!head) return;
 
     if (
-      head.x >= GAME_BOUND.xMax - 10 ||
-      head.y >= GAME_BOUND.yMax - 10 ||
-      head.x < GAME_BOUND.xMin + 10 ||
-      head.y < GAME_BOUND.yMin + 10
+      head.x >= GAME_BOUND.xMax ||
+      head.y >= GAME_BOUND.yMax ||
+      head.x < GAME_BOUND.xMin ||
+      head.y < GAME_BOUND.yMin
     ) {
       setTimeout(() => setGameOver(true), 0);
     }
     // TODO: проверка столкновения с собой
   }, [snake]);
 
+  const handleResetGame = () => {
+    setGameOver(false);
+    setSnake(SNAKE_INIT_POS);
+    setDirection("DOWN");
+  };
+
   return (
     <section className="app">
       <h1 className="title">Beer Snake</h1>
       <PlayArea>
-        {gameOver && <GameOverModal />}
+        {gameOver && <GameOverModal handleResetGame={handleResetGame} />}
         <Snake snake={snake} />
       </PlayArea>
     </section>

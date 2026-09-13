@@ -1,6 +1,11 @@
 export interface Coordinate {
-    x: number;
-    y: number;
+  x: number;
+  y: number;
 }
 
-export type Direction = 'UP' | 'DOWN' | 'LEFT' | 'RIGHT';
+export interface Reset {
+  handleResetGame: () => void;
+}
+
+export type Direction = "UP" | "DOWN" | "LEFT" | "RIGHT";
+
