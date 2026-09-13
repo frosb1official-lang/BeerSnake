@@ -11,6 +11,7 @@ import type { Coordinate, Direction } from "./types/types";
 import { useState, useEffect } from "react";
 import GameOverModal from "./components/modals/GameOverModal";
 import "./App.css";
+import randomPos from "./types/randomPos";
 
 const SNAKE_INIT_POS: Coordinate[] = [{ x: 50, y: 100 }];
 
@@ -100,6 +101,17 @@ export default function App() {
     }
     // TODO: проверка столкновения с собой
   }, [snake]);
+
+  // проверяем что змейка выпила пЫво
+  useEffect(() => {
+    const head = snake[0];
+    if (head.x === beer.x && head.y === beer.y) {
+      // даем новую координату пЫва
+      setBeer(randomPos());
+      // увеличиваем общее значение очков
+      // увеличиваем змейки
+    }
+  }, [snake, beer]);
 
   const handleResetGame = () => {
     setGameOver(false);
